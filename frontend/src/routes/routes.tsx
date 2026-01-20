@@ -8,7 +8,7 @@ import SignInPage from "../pages/SignInPage";
 import ArticlesPage from "../pages/ArticlesPage";
 import FormCreateArticle from "../components/FormCreateArticle";
 import ArticlePage from "../pages/ArticlePage";
-
+import Logout from "../components/Logout";
 
 
 export const routes = createBrowserRouter([
@@ -16,12 +16,17 @@ export const routes = createBrowserRouter([
         errorElement:<ErrorPage/>,
         children:[
             { index: true, element: <div>Homepage</div> },
-                {path:'users',element:<UsersPage/>},
-            {path:'users/:userId',element:<UserPage/>},
+            {path:'users/', element:<UsersPage/>},
+            {path:'users/:userId', element:<UserPage/>},
+            {path:'users/me', element:<UserPage/>},
+
             {path:'auth/sign-up',element:<SignUpPage/>},
             {path:'auth/sign-in',element:<SignInPage/>},
+            {path:'auth/logout',element:<Logout/>},
             {path:'articles',element:<ArticlesPage/>},
             {path:'articles/create',element:<FormCreateArticle/>},
             {path:'articles/:articleId',element:<ArticlePage/>}
+
+
         ]}
 ])

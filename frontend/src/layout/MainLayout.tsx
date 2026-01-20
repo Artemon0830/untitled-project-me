@@ -1,19 +1,15 @@
-import React, {useState} from 'react';
-import {Outlet} from "react-router-dom";
+import {useState} from "react";
 import HeaderComponent from "../components/HeaderComponent";
+import {Outlet} from "react-router-dom";
 import FooterComponent from "../components/FooterComponent";
 
 const MainLayout = () => {
-    const [email, setEmail] = useState<string>('')
-    const loadEmail= (emailLink:string)=>{
-        setEmail(emailLink)
-    }
+
     return (
         <div>
-            <HeaderComponent email={email}/>
-            <Outlet context={loadEmail}/>
-            <FooterComponent/>
-
+            <HeaderComponent  />
+            <Outlet />
+            <FooterComponent />
         </div>
     );
 };

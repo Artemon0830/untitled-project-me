@@ -9,7 +9,7 @@ class ArticleController{
         try {
             const jwtPayload = req.res.locals.jwtPayload as ITokenPayload;
             console.log('BODY:', req.body);
-            console.log('JWT:', req.res.locals.jwtPayload);
+            console.log('JWT:', res.locals.jwtPayload);
             const dto = req.body as IProductCreateArticle;
             const result = await articleService.create(dto, jwtPayload)
             res.send(result)
@@ -29,7 +29,7 @@ class ArticleController{
 
     async getArticleById(req: Request, res: Response, next: NextFunction) {
         try {
-            const jwtPayload = req.res.locals.jwtPayload as ITokenPayload;
+            const jwtPayload = res.locals.jwtPayload as ITokenPayload;
             const articleId = req.params.articleId;
             const result = await articleService.getArticleById(articleId, jwtPayload);
             if (!result) {
@@ -42,7 +42,7 @@ class ArticleController{
     }
     async updateArticle(req: Request, res: Response, next: NextFunction) {
         try {
-            const jwtPayload = req.res.locals.jwtPayload as ITokenPayload;
+            const jwtPayload = res.locals.jwtPayload as ITokenPayload;
             const articleId = req.params.articleId;
             const dto = req.body as Partial<IProductArticle>;
             const result = await articleService.updateArticle(jwtPayload, articleId, dto);

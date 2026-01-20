@@ -13,17 +13,34 @@ axiosInstance.interceptors.request.use(request=>{
  }
     return request
 })
+const authService={
+    async logout(){
+        const response = await axiosInstance.post('/auth/logout')
+        return response.data
+    }
+}
 
-const usersService = {
 
+
+    const usersService = {
         async getAllUsers(): Promise<AxiosResponse<IUser[]>> {
-            return await axiosInstance.get('/users')
+            return await axiosInstance.get('/users');
         },
         async getUser(userId: string): Promise<AxiosResponse<IUser>> {
-            return await axiosInstance.get('/users/'+userId)
+            return await axiosInstance.get(`/users/${userId}`);
+        },
+        async getMe(): Promise<AxiosResponse<IUser>> {
+            return await axiosInstance.get('/users/me');
+        },
+        async updateMe(data: Partial<IUser>): Promise<AxiosResponse<IUser>> {
+            return await axiosInstance.put('/users/me', data);
+        },
+        async deleteMe(): Promise<AxiosResponse<void>> {
+            return await axiosInstance.delete('/users/me');
         }
+    };
 
-};
+
 const articleService = {
     async getAllArticles(): Promise<AxiosResponse<IProductArticle[]>> {
         return await axiosInstance.get('/articles');
@@ -52,7 +69,7 @@ const articleService = {
 
 
 
-export {usersService,articleService}
+export {usersService,articleService,authService}
 
 
 

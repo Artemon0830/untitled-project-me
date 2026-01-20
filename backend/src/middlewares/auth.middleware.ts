@@ -21,8 +21,8 @@ class AuthMiddleware {
                 throw new ApiError('Token is not valid',401)
             }
 
-            req.res.locals.tokenId=pair._id;
-            req.res.locals.jwtPayload=payload;
+            res.locals.tokenId=pair._id;
+            res.locals.jwtPayload=payload;
             next()
         }
         catch (e) {
@@ -39,18 +39,26 @@ class AuthMiddleware {
             if (!header) {
                 throw new ApiError("Token is not provided", 401);
             }
+
             const refreshToken = header.split("Bearer ")[1];
-            const payload = tokenService.verifyToken(
+            console.log(res.locals.refreshToken)
+            console.log(res.locals.jwtPayload)
+            const payload = await tokenService.verifyToken(
                 refreshToken,
                 TokenTypeEnum.REFRESH,
             );
 
-            const pair = await tokenRepository.findByParams({ refreshToken });
+            const pair = await tokenRepository.findByParams({refreshToken});
             if (!pair) {
                 throw new ApiError("Token is not valid", 401);
             }
-            req.res.locals.jwtPayload = payload;
-            req.res.locals.refreshToken = refreshToken;
+            console.log("refresh",res.locals.refreshToken)
+            console.log(res.locals.jwtPayload)
+
+            res.locals.refreshToken = refreshToken;
+            res.locals.userId = payload.userId;
+            res.locals.jwtPayload = payload;
+
             next();
         } catch (e) {
             next(e);

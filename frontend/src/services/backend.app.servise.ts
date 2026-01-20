@@ -25,13 +25,13 @@ const signIn = async (
 };
 
 const signUp = async (data: ISignUpData): Promise<IUserWithTokens> => {
-    const { data: user } = await axiosInstance.post<IUserWithTokens>(
+    const response = await axiosInstance.post<IUserWithTokens>(
         '/auth/sign-up',
         data
     );
 
-    localStorage.setItem('user', JSON.stringify(user));
-    return user;
+    localStorage.setItem('user', JSON.stringify(response.data));
+    return response.data;
 };
 
 

@@ -2,8 +2,8 @@ import React from "react";
 import {useForm} from "react-hook-form";
 import {signIn} from "../services/backend.app.servise";
 import {ISignInData} from "../models/IUserWithTokens";
-import {useOutletContext} from "react-router";
 import {useNavigate} from "react-router-dom";
+import {useAuth} from "../context/AuthContext";
 
 const FormSignInComponent = () => {
 
@@ -12,13 +12,13 @@ const FormSignInComponent = () => {
         register,
         formState: { errors, isValid }
     } = useForm<ISignInData>({mode: "all",});
- let loadEmail = useOutletContext<(emailLink:string)=>void>();
+    let {login} = useAuth();
      let navigate = useNavigate();
     const customerData = async (data: ISignInData) => {
         try {
             const response = await signIn(data)
-            loadEmail(response.user.email)
-            navigate(`/users/${response.user._id}`);
+            login({email:response.user.email})
+            navigate('/users/me');
             console.log(data);
         } catch (e) {
 

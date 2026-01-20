@@ -27,8 +27,8 @@ class AuthController{
     }
     public async refresh(req: Request, res: Response, next: NextFunction) {
         try {
-            const token = req.res.locals.refreshToken as string;
-            const jwtPayload = req.res.locals.jwtPayload as ITokenPayload;
+            const token = res.locals.refreshToken as string;
+            const jwtPayload = res.locals.jwtPayload as ITokenPayload;
 
             const result = await authService.refresh(token, jwtPayload);
             res.status(201).json(result);
@@ -38,8 +38,8 @@ class AuthController{
     }
     async logout(req:Request,res:Response,next:NextFunction){
         try {
-            const tokenId = req.res.locals.tokenId as string;
-            const jwtPayload = req.res.locals.jwtPayload as ITokenPayload;
+            const tokenId = res.locals.tokenId as string;
+            const jwtPayload = res.locals.jwtPayload as ITokenPayload;
             const result = await authService.logout(tokenId,jwtPayload);
             res.status(201).json(result)
         }
