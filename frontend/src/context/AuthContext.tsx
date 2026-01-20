@@ -15,13 +15,13 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
     const [user, setUser] = useState<User |null>(null);
-    // 🔄 авто-логін після refresh
-    useEffect(() => {
-        const savedUser = localStorage.getItem("user");
-        if (savedUser) {
-            setUser(JSON.parse(savedUser));
-        }
-    }, []);
+    // // 🔄 авто-логін після refresh
+    // useEffect(() => {
+    //     const savedUser = localStorage.getItem("user");
+    //     if (savedUser) {
+    //         setUser(JSON.parse(savedUser));
+    //     }
+    // }, []);
 
     const login = (user:User) => {
         setUser(user);
