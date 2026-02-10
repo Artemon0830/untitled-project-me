@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import {Currency, IProductCreateArticle, ProductCategory} from "../models/IArticle-interface";
 import { useNavigate } from "react-router";
 import {articleService} from "../services/user.service.api";
+import '../index.css';
 
 
 const FormCreateArticle = () => {

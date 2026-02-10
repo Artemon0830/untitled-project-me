@@ -9,6 +9,8 @@ import ArticlesPage from "../pages/ArticlesPage";
 import FormCreateArticle from "../components/FormCreateArticle";
 import ArticlePage from "../pages/ArticlePage";
 import Logout from "../components/Logout";
+import Shopping from "../components/Shopping";
+import ShoppingPage from "../pages/ShoppingPage";
 
 
 export const routes = createBrowserRouter([
@@ -25,8 +27,9 @@ export const routes = createBrowserRouter([
             {path:'auth/logout',element:<Logout/>},
             {path:'articles',element:<ArticlesPage/>},
             {path:'articles/create',element:<FormCreateArticle/>},
-            {path:'articles/:articleId',element:<ArticlePage/>}
+            {path:'articles/:articleId',element:<ArticlePage/>},
+            {path:'shopping',element:<ShoppingPage/>}
 
 
-        ]}
+        ]} 
 ])

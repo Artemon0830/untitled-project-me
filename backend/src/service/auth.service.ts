@@ -1,4 +1,4 @@
-import {ISignIn, IUser} from "../interfaces/user.interface";
+import {ISignInData, ISignUpData, IUserResponse} from "../interfaces/user.interface";
 import {userRepository} from "../repositories/user.repository";
 import {ApiError} from "../errors/api-error";
 import {passwordService} from "./password.service";
@@ -8,14 +8,15 @@ import {ITokenPair, ITokenPayload} from "../interfaces/token.interface";
 
 
 class AuthService {
-    async signUp(dto:Partial<IUser>):Promise<{user:IUser,tokens:ITokenPair}> {
-        const password = await passwordService.hashPassword(dto.password);
-        const user = await userRepository.createUser({...dto,password});
+    async signUp(dto:ISignUpData):Promise<{user:IUserResponse,tokens:ITokenPair}> {
+        const isHashPassword = await passwordService.hashPassword(dto.password);
+        const user = await userRepository.createUser({...dto,password:isHashPassword});
           const tokens=await tokenService.generateTokens({userId:user._id,role:user.role});
           await tokenRepository.create({...tokens,_userId:user._id});
+     
         return {user,tokens};
     }
-    async signIn(dto:ISignIn):Promise<{user:IUser,tokens:ITokenPair}> {
+    async signIn(dto:ISignInData):Promise<{user:IUserResponse,tokens:ITokenPair}> {
         const user = await userRepository.getUserByEmail(dto.email);
         if(!user){
             throw new ApiError("User not found",404)
@@ -28,6 +29,7 @@ class AuthService {
 
         const tokens=await tokenService.generateTokens({userId:user._id,role:user.role});
         await tokenRepository.create({...tokens,_userId:user._id});
+    
         return {user,tokens};
     }
     async refresh(refreshToken:string,payload:ITokenPayload):Promise<ITokenPair> {

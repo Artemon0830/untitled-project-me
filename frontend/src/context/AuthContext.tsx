@@ -15,26 +15,30 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
     const [user, setUser] = useState<User |null>(null);
-    // // 🔄 авто-логін після refresh
-    // useEffect(() => {
-    //     const savedUser = localStorage.getItem("user");
-    //     if (savedUser) {
-    //         setUser(JSON.parse(savedUser));
-    //     }
-    // }, []);
+    // 🔄 авто-логін після refresh
+    useEffect(() => {
+        const savedUser = localStorage.getItem("user");
+        if (savedUser) {
+            setUser(JSON.parse(savedUser));
+        }
+    }, []);
 
     const login = (user:User) => {
         setUser(user);
-        localStorage.setItem("user",JSON.stringify(user))
+        localStorage.getItem("user")
     };
 
     const logout = () => {
         setUser(null);
         localStorage.removeItem("user")
+        localStorage.removeItem("accessToken")
+        localStorage.removeItem("refreshToken");
+        localStorage.removeItem("cart")
+
     };
 
     return (
-        <AuthContext.Provider value={{ user, login, logout, isAuth: !!user }}>
+        <AuthContext.Provider value={{ user,login, logout, isAuth: !!user }}>
             {children}
         </AuthContext.Provider>
     );

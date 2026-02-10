@@ -1,3 +1,4 @@
+import { IUser } from "./user.interface";
 
     export interface IProductArticle {
     _id: string;
@@ -29,7 +30,10 @@
     createdAt: string;
     updatedAt?: string;
 }
-
+export interface IProductArticleWithUser{
+    article:IProductArticle;
+    user:IUser;
+}
     export interface IProductCreateArticle {
         title: string;
         description: string;

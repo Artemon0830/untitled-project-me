@@ -1,4 +1,4 @@
-import {IUser} from "../interfaces/user.interface";
+import {IUser, IUserUpdate} from "../interfaces/user.interface";
 import {userRepository} from "../repositories/user.repository";
 import {ITokenPayload} from "../interfaces/token.interface";
 
@@ -13,7 +13,7 @@ class UserService {
     async getMe(jwtPayload:ITokenPayload):Promise<IUser> {
         return await userRepository.getUserById(jwtPayload.userId);
     }
-    async updateMe(jwtPayload:ITokenPayload, dto:IUser):Promise<IUser> {
+    async updateMe(jwtPayload:ITokenPayload, dto:IUserUpdate):Promise<IUser> {
         return await userRepository.updateMe(jwtPayload.userId, dto);
     }
     async deleteMe(jwtPayload:ITokenPayload):Promise<void> {

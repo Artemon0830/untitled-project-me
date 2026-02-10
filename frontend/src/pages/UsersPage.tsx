@@ -1,5 +1,6 @@
 import React from 'react';
 import UsersComponent from "../components/UsersComponent";
+import Shopping from '../components/Shopping';
 
 const UsersPage = () => {
 

@@ -2,7 +2,7 @@ import {NextFunction, Request, Response} from "express";
 
 
 import {userService} from "../service/user.service";
-import {IUser} from "../interfaces/user.interface";
+import {IUserUpdate} from "../interfaces/user.interface";
 import {ITokenPayload} from "../interfaces/token.interface";
 
 
@@ -34,7 +34,7 @@ class UserController {
     async updateMe(req: Request, res: Response,next:NextFunction) {
         try {
            const jwtPayload = req.res.locals.jwtPayload
-            const dto = req.body as IUser;
+            const dto = req.body as IUserUpdate;
             const result = await userService.updateMe(jwtPayload, dto);
             res.send(result)
         } catch (e) {

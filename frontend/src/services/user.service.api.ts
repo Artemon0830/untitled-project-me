@@ -1,7 +1,9 @@
 import axios, {AxiosResponse} from "axios";
 import {IProductArticle, IProductArticleWithUser, IProductCreateArticle} from "../models/IArticle-interface";
 import {retriveLocalStorage} from "../helpers/helpers";
-import {IUser, IUserWithTokens} from "../models/IUserWithTokens";
+import {IUser, IUserUpdate, IUserWithTokens} from "../models/IUserWithTokens";
+import { I } from "react-router/dist/development/instrumentation-Unc20tLk";
+import { data } from "react-router";
 
 const axiosInstance=axios.create({
     baseURL: '/api',
@@ -32,7 +34,7 @@ const authService={
         async getMe(): Promise<AxiosResponse<IUser>> {
             return await axiosInstance.get('/users/me');
         },
-        async updateMe(data: Partial<IUser>): Promise<AxiosResponse<IUser>> {
+        async updateMe(data:IUserUpdate): Promise<AxiosResponse<IUser>> {
             return await axiosInstance.put('/users/me', data);
         },
         async deleteMe(): Promise<AxiosResponse<void>> {
@@ -46,8 +48,11 @@ const articleService = {
         return await axiosInstance.get('/articles');
 
     },
-    async getArticle(articleId: string): Promise<AxiosResponse<IProductArticle>> {
-        return await axiosInstance.get('/articles/' + articleId);
+    async getArticleById(articleId: string): Promise<IProductArticle> {
+    const { data } = await axiosInstance.get<IProductArticle>(
+        `/articles/${articleId}`
+    );
+    return data;
     },
     async createArticle(data: IProductCreateArticle): Promise<IProductArticleWithUser> {
         try {

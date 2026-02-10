@@ -10,6 +10,7 @@ export interface IUser {
     email: string;
     age: number;
     role: string;
+    phone?:string;
     isVerified: boolean;
     isDeleted: boolean;
     createdAt: string;
@@ -29,4 +30,9 @@ export interface ISignUpData  {
     email:string;
     password:string;
     phone?:string;
+}
+export interface IUserUpdate {
+    userName:string;
+    age:number;
+    phone:string;
 }
