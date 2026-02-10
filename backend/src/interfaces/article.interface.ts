@@ -1,6 +1,7 @@
+import { IUser } from "./user.interface";
 
     export interface IProductArticle {
-    id: string;
+    _id: string;
 
     title: string;
     slug: string;
@@ -29,7 +30,20 @@
     createdAt: string;
     updatedAt?: string;
 }
-
+export interface IProductArticleWithUser{
+    article:IProductArticle;
+    user:IUser;
+}
+    export interface IProductCreateArticle {
+        title: string;
+        description: string;
+        content: string;
+        category: ProductCategory;
+        price: number;
+        currency: Currency;
+        stockQuantity: number;
+        oldPrice?: number;
+    }
     export enum ProductCategory {
         ELECTRONICS = 'electronics',
         CLOTHING = 'clothing',

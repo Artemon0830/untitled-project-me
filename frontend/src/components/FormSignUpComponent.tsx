@@ -2,19 +2,25 @@ import React from 'react';
 import {useForm} from "react-hook-form";
 import {ISignUpData} from "../models/IUserWithTokens";
 import {signUp} from "../services/backend.app.servise";
-import {joiResolver} from "@hookform/resolvers/joi";
-import {signUpUserValidator} from "../validators/user.validator";
-
+import {useNavigate} from "react-router-dom";
+// import {useAuth} from "../context/AuthContext";
 
 
 const FormSignUpComponent = () => {
 
-    const {handleSubmit, register} = useForm<ISignUpData>({mode:"all",
-    resolver:joiResolver(signUpUserValidator)});
-
+    const {handleSubmit, register, formState: { errors, isValid }} = useForm<ISignUpData>({mode:"all"});
+    const navigate=useNavigate()
+// let {login} = useAuth();
     const customerData = async (data: ISignUpData) => {
-      await signUp(data);
-        console.log(data);
+        try {
+            const response = await signUp(data);
+            // login({email:response.user.email})
+            navigate(`/users/${response.user._id}`);
+            console.log(data);
+
+        } catch (e) {
+            console.error(e)
+        }
     };
 
     return (
@@ -22,25 +28,29 @@ const FormSignUpComponent = () => {
             <form onSubmit={handleSubmit(customerData)}>
                 <label>
                     username:
-                    <input type="text" {...register('name')} />
+                    <input type="text" {...register('userName')} />
+                    {errors.userName && <span>{errors.userName.message}</span>}
                 </label>
 
                 <label>
                     email:
                     <input type="email" {...register('email')} />
+                    {errors.email && <span>{errors.email.message}</span>}
                 </label>
 
                 <label>
                     age:
                     <input type="number" {...register('age')} />
+                    {errors.age && <span>{errors.age.message}</span>}
                 </label>
 
                 <label>
                     password:
                     <input type="password" {...register('password')} />
+                    {errors.password && <span>{errors.password.message}</span>}
                 </label>
 
-                <button type="submit">Sign Up</button>
+                <button type="submit" disabled={!isValid}>Sign Up</button>
             </form>
         </div>
     );

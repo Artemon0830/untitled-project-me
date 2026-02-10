@@ -1,0 +1,7 @@
+.menu{
+    display: flex;
+    justify-content: space-evenly;
+    text-align: center;
+    background-color:#6366f1;
+    color: black;
+}
